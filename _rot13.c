@@ -24,7 +24,7 @@ return (NULL);
 * @args: va_list containing the string to be encoded
 * Return: count of characters printed
 */
-int rot13(va_list args)
+int rot13(va_list *args)
 {
 char *str, *found;
 char *input;
@@ -32,7 +32,7 @@ char *output;
 int i, count;
 char *rotated_str;
 
-str = va_arg(args, char *);
+str = va_arg(*args, char *);
 input = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 output = "NOPQRSTUVWXYZABCDEFGHIJKLMnopqrstuvwxyzabcdefghijklm";
 if (str == NULL)

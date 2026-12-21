@@ -7,11 +7,11 @@
 * the character to be printed.
 * Return: Updated count of characters printed.
 */
-int print_char(va_list args)
+int print_char(va_list *args)
 {
 char c;
 
-c = va_arg(args, int);
+c = va_arg(*args, int);
 _putchar(c);
 return (1);
 }
@@ -23,12 +23,12 @@ return (1);
 * the string to be printed.
 * Return: Updated count of characters printed.
 */
-int print_string(va_list args)
+int print_string(va_list *args)
 {
 char *s;
 int count;
 
-s = va_arg(args, char *);
+s = va_arg(*args, char *);
 if (s == NULL)
 s = "(null)";
 for (count = 0; s[count] != '\0'; count++)
@@ -44,13 +44,13 @@ return (count);
 * @args: Variable argument list containing
 * Return: Updated count of characters printed.
 */
-int print_number(va_list args)
+int print_number(va_list *args)
 {
 unsigned int divisor;
 unsigned int num;
 int count;
 
-num = va_arg(args, unsigned int);
+num = va_arg(*args, unsigned int);
 count = 0;
 if ((signed int)num < 0)
 {
@@ -84,7 +84,7 @@ int _printf(const char *format, ...)
 {
 va_list args;
 int i, count;
-int (*func)(va_list);
+int (*func)(va_list *);
 
 count = 0;
 va_start(args, format);
@@ -98,7 +98,7 @@ i++;
 func = get_print_func(format[i]);
 if (func)
 {
-count += func(args);
+count += func(&args);
 }
 else if (!func && format[i] != '\0')
 {

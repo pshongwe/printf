@@ -5,9 +5,9 @@
 * @args: Variable argument list containing additional arguments
 * Return: Updated count of characters printed.
 */
-int print_reverse(va_list args)
+int print_reverse(va_list *args)
 {
-char *input = va_arg(args, char *);
+char *input = va_arg(*args, char *);
 int i, length, count;
 
 length = _strlen(input);
