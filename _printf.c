@@ -108,6 +108,7 @@ count += 2;
 }
 else
 {
+va_end(args);
 return (-1);
 }
 }
