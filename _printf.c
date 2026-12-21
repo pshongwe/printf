@@ -87,9 +87,9 @@ int i, count;
 int (*func)(va_list);
 
 count = 0;
-va_start(args, format);
 if (format == NULL)
 	return (-1);
+va_start(args, format);
 for (i = 0; format[i] && format[i] != '\0'; i++)
 {
 if (format[i] == '%')
