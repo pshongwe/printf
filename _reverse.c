@@ -10,6 +10,8 @@ int print_reverse(va_list args)
 char *input = va_arg(args, char *);
 int i, length, count;
 
+if (input == NULL)
+input = "(null)";
 length = _strlen(input);
 count = 0;
 
