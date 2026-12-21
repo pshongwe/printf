@@ -5,7 +5,7 @@
  * @s: the given chars
  * Return: pointer to the function
  */
-int (*get_print_func(const char s))(va_list)
+int (*get_print_func(const char s))(va_list *)
 {
 printer_t funcs[] = {
 {'c', print_char},
